@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="neon">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Snake - Premium Edition</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="snake.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <canvas id="particlesCanvas"></canvas>
+    <div class="bg-overlay"></div>
+
+    <section class="screen active">
+        <div class="glass-panel wide-snake">
+            <h1 class="glowing-title">SNAKE</h1>
+            
+            <div class="game-info">
+                <div class="player-card active-turn">
+                    <span class="player-name">Score</span>
+                    <span class="score" id="currentScore">0</span>
+                </div>
+                <div class="player-card">
+                    <span class="player-name">High Score</span>
+                    <span class="score" id="highScore">0</span>
+                </div>
+            </div>
+
+            <div class="game-container">
+                <canvas id="snakeCanvas" width="400" height="400"></canvas>
+                <div id="startOverlay" class="canvas-overlay">
+                    <h2>Press SPACE to Start</h2>
+                    <p>Use Arrow Keys to move</p>
+                </div>
+                <div id="gameOverOverlay" class="canvas-overlay hidden">
+                    <h2>Game Over!</h2>
+                    <button class="btn btn-primary mt-3" id="restartBtn">Try Again</button>
+                </div>
+            </div>
+
+            <div class="bottom-controls mt-3">
+                <button class="btn btn-primary btn-sm" onclick="window.location.href='index.html'">Back to Hub</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- UI Audio Context & Scripts -->
+    <script src="snake.js"></script>
+</body>
+</html>

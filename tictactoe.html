@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="neon">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tic Tac Toe - Premium Edition</title>
+    <!-- Use base styles for the UI container and buttons -->
+    <link rel="stylesheet" href="style.css">
+    <!-- Game specific styles -->
+    <link rel="stylesheet" href="tictactoe.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <canvas id="particlesCanvas"></canvas>
+    <div class="bg-overlay"></div>
+
+    <section class="screen active">
+        <div class="glass-panel">
+            <h1 class="glowing-title">TIC TAC TOE</h1>
+            
+            <div class="game-info">
+                <div class="player-card p1-card active-turn">
+                    <span class="player-name">Player X</span>
+                    <span class="score" id="scoreX">0</span>
+                </div>
+                <div class="player-card p2-card">
+                    <span class="player-name">Player O</span>
+                    <span class="score" id="scoreO">0</span>
+                </div>
+            </div>
+
+            <div class="mode-select">
+                <select id="modeSelect" class="styled-select">
+                    <option value="pvp">Player vs Player</option>
+                    <option value="pva">Player vs Computer</option>
+                </select>
+            </div>
+
+            <div class="tic-tac-toe-board">
+                <div class="ttt-cell" data-index="0"></div>
+                <div class="ttt-cell" data-index="1"></div>
+                <div class="ttt-cell" data-index="2"></div>
+                <div class="ttt-cell" data-index="3"></div>
+                <div class="ttt-cell" data-index="4"></div>
+                <div class="ttt-cell" data-index="5"></div>
+                <div class="ttt-cell" data-index="6"></div>
+                <div class="ttt-cell" data-index="7"></div>
+                <div class="ttt-cell" data-index="8"></div>
+            </div>
+
+            <div class="bottom-controls mt-3">
+                <button class="btn btn-secondary btn-sm" id="restartBtn">Restart Game</button>
+                <button class="btn btn-primary btn-sm" onclick="window.location.href='index.html'">Back to Hub</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Modals -->
+    <div id="modalOverlay" class="modal-overlay hidden">
+        <div class="glass-modal">
+            <h2 id="modalTitle">Game Over</h2>
+            <p id="modalMessage"></p>
+            <div class="modal-buttons" id="modalButtons">
+                <button class="btn btn-primary" id="modalBtn1">Play Again</button>
+                <button class="btn btn-secondary" id="modalBtn2">Back to Hub</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Reuse the particle script, but main logic in tictactoe.js -->
+    <script src="tictactoe.js"></script>
+</body>
+</html>

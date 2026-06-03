@@ -1,0 +1,114 @@
+/* Sudoku Specific Styles */
+
+.wide-sudoku {
+    width: 500px;
+    padding: 2rem;
+}
+
+.sudoku-controls {
+    display: flex;
+    justify-content: space-between;
+    width: 100%;
+}
+
+.mb-3 {
+    margin-bottom: 1.5rem;
+}
+
+.sudoku-board {
+    display: grid;
+    grid-template-columns: repeat(9, 1fr);
+    grid-template-rows: repeat(9, 1fr);
+    gap: 2px;
+    background: var(--board-border);
+    border: 3px solid var(--board-border);
+    padding: 2px;
+    border-radius: 8px;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.5), 0 0 15px rgba(0, 243, 255, 0.2);
+    width: 100%;
+    aspect-ratio: 1 / 1;
+}
+
+.sudoku-cell {
+    background: var(--bg-primary);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 1.5rem;
+    font-family: var(--font-heading);
+    font-weight: 700;
+    color: var(--accent-primary);
+    cursor: pointer;
+    transition: all 0.2s;
+    user-select: none;
+}
+
+/* 3x3 Block Borders */
+.sudoku-cell:nth-child(3n) { border-right: 2px solid var(--board-border); }
+.sudoku-cell:nth-child(9n) { border-right: none; }
+.sudoku-cell:nth-child(n+19):nth-child(-n+27),
+.sudoku-cell:nth-child(n+46):nth-child(-n+54) { border-bottom: 2px solid var(--board-border); }
+
+.sudoku-cell.fixed {
+    color: var(--text-main);
+    background: var(--glass-bg);
+    cursor: default;
+}
+
+.sudoku-cell.selected {
+    background: rgba(0, 243, 255, 0.2);
+    box-shadow: inset 0 0 10px var(--accent-glow);
+}
+
+.sudoku-cell.error {
+    color: #ff3366;
+    background: rgba(255, 51, 102, 0.1);
+    animation: shake 0.4s;
+}
+
+@keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(-3px); }
+    75% { transform: translateX(3px); }
+}
+
+.number-pad {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    justify-content: center;
+    margin-top: 1.5rem;
+}
+
+.num-btn {
+    width: 45px;
+    height: 45px;
+    border-radius: 8px;
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    color: var(--text-main);
+    font-size: 1.2rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.num-btn:hover {
+    background: var(--accent-primary);
+    color: var(--bg-primary);
+    transform: scale(1.1);
+}
+
+.num-btn.btn-danger {
+    color: #ff3366;
+    border-color: #ff3366;
+}
+
+.num-btn.btn-danger:hover {
+    background: #ff3366;
+    color: #fff;
+}
+
+.mt-3 {
+    margin-top: 1.5rem;
+}
